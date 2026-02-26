@@ -1,0 +1,75 @@
+<mat-toolbar color="primary" class="app-toolbar">
+  <div class="logo-container">
+    <mat-icon class="logo-icon">shield</mat-icon>
+    <span class="logo-text">SECURE PORTAL</span>
+  </div>
+  <span class="spacer"></span>
+  <mat-slide-toggle [checked]="isDarkMode" (change)="toggleTheme()" color="accent">
+    <mat-icon>{{ isDarkMode ? 'dark_mode' : 'light_mode' }}</mat-icon>
+  </mat-slide-toggle>
+</mat-toolbar>
+
+<mat-card class="form-container">
+  <mat-card-header>
+    <mat-card-title>Create Your Account</mat-card-title>
+    <mat-card-subtitle>Join our global community of developers</mat-card-subtitle>
+  </mat-card-header>
+
+  <form [formGroup]="formdata" (ngSubmit)="onClickSubmit(formdata.value)">
+    <mat-form-field appearance="outline" class="half-width">
+      <mat-label>Username</mat-label>
+      <input matInput formControlName="userName" placeholder="johndoe_dev">
+      <mat-icon matSuffix>person_outline</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="half-width">
+      <mat-label>Birth Date</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="birthDate">
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+      <mat-error *ngIf="formdata.get('birthDate')?.hasError('tooYoung')">Must be born in 2006 or earlier</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email Address</mat-label>
+      <input matInput type="email" formControlName="email" placeholder="name@example.com">
+      <mat-icon matSuffix>mail_outline</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" formControlName="password">
+      <mat-icon matSuffix>lock_open</mat-icon>
+      <mat-hint>Min 8 alphanumeric chars, starts with a letter</mat-hint>
+      <mat-error *ngIf="formdata.get('password')?.hasError('passwordInvalid')">Does not meet security requirements</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Professional Role</mat-label>
+      <mat-select formControlName="role">
+        <mat-option *ngFor="let role of roles" [value]="role">{{role}}</mat-option>
+      </mat-select>
+      <mat-icon matSuffix>work_outline</mat-icon>
+    </mat-form-field>
+
+    <div class="section-container">
+      <label class="section-label">Gender Identification</label>
+      <mat-radio-group formControlName="gender" color="primary" class="radio-group">
+        <mat-radio-button value="Male">Male</mat-radio-button>
+        <mat-radio-button value="Female">Female</mat-radio-button>
+        <mat-radio-button value="Other">Other</mat-radio-button>
+      </mat-radio-group>
+    </div>
+
+    <div class="section-container">
+      <label class="section-label">Angular Proficiency: {{formdata.get('angularSkillLevel')?.value}}</label>
+      <mat-slider min="1" max="10" step="1" discrete color="primary" class="full-width">
+        <input matSliderThumb formControlName="angularSkillLevel">
+      </mat-slider>
+    </div>
+
+    <button mat-flat-button color="primary" type="submit" [disabled]="!formdata.valid" class="submit-btn">
+      CREATE ACCOUNT
+    </button>
+  </form>
+</mat-card>
